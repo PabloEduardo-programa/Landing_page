@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoSort Pro | Clasificación inteligente de residuos</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #5b6472;
+      --line: #dfe5ec;
+      --paper: #f6f8fb;
+      --white: #ffffff;
+      --green: #16a34a;
+      --green-dark: #14532d;
+      --teal: #0f766e;
+      --blue: #0284c7;
+      --amber: #f59e0b;
+      --red: #dc2626;
+      --panel: #18212f;
+      --shadow: 0 18px 45px rgba(17, 24, 39, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, .92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+      font-size: .95rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-dark);
+    }
+
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: auto;
+      min-height: calc(100vh - 72px);
+      padding: 56px 0 72px;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      margin-bottom: 18px;
+      border: 1px solid #bbf7d0;
+      border-radius: 999px;
+      background: #f0fdf4;
+      color: var(--green-dark);
+      font-size: .82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(2.8rem, 6vw, 5.8rem);
+      line-height: .95;
+      letter-spacing: 0;
+      color: var(--ink);
+    }
+
+    .hero-copy {
+      max-width: 670px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 1.18rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: var(--white);
+      background: var(--green);
+      box-shadow: 0 14px 28px rgba(22, 163, 74, .24);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .hero-visual {
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      color: var(--white);
+    }
+
+    .device-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      color: #cbd5e1;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #86efac;
+    }
+
+    .live-dot::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, .14);
+    }
+
+    .machine-frame {
+      min-height: 360px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+        #101826;
+      padding: 18px;
+      display: grid;
+      align-content: end;
+      gap: 18px;
+    }
+
+    .image-slot {
+      min-height: 210px;
+      border: 1px dashed rgba(255, 255, 255, .36);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      text-align: center;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 270px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, .14);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, .22);
+    }
+
+    .slot-title {
+      display: block;
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .status-pill {
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .status-pill strong {
+      display: block;
+      color: var(--white);
+      font-size: 1.1rem;
+    }
+
+    .status-pill span {
+      color: #aeb8c7;
+      font-size: .82rem;
+    }
+
+    .section {
+      width: min(1180px, calc(100% - 32px));
+      margin: auto;
+      padding: 78px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      color: var(--green-dark);
+      font-size: .82rem;
+      font-weight: 900;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-top: 8px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-lede {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .metric {
+      padding: 20px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 10px 24px rgba(17, 24, 39, .05);
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 18px;
+      object-fit: contain;
+    }
+
+    .card-badge {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: #ecfeff;
+      color: var(--teal);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      position: relative;
+      padding: 20px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 156px;
+    }
+
+    .flow-step::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -10px;
+      width: 10px;
+      height: 2px;
+      background: var(--line);
+    }
+
+    .flow-step:last-child::after {
+      display: none;
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .flow-step h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .flow-step p {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .screenshot {
+      min-height: 320px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .screenshot-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 14px;
+      background: #eef2f7;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .dot:nth-child(2) {
+      background: var(--amber);
+    }
+
+    .dot:nth-child(3) {
+      background: var(--green);
+    }
+
+    .screenshot-body {
+      min-height: 272px;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .screenshot-body.has-image {
+      padding: 0;
+      background: #0f172a;
+    }
+
+    .shot-img {
+      width: 100%;
+      height: 100%;
+      min-height: 272px;
+      object-fit: cover;
+    }
+
+    .screenshot-body strong {
+      display: block;
+      color: var(--ink);
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-band {
+      background: #122018;
+      color: var(--white);
+    }
+
+    .feature-band .section {
+      padding: 72px 0;
+    }
+
+    .feature-band .section-kicker {
+      color: #86efac;
+    }
+
+    .feature-band .section-lede {
+      color: #c7d2cc;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .feature-item {
+      padding: 18px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .feature-item strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .feature-item span {
+      color: #c7d2cc;
+    }
+
+    .gallery-note {
+      margin-top: 16px;
+      padding: 16px;
+      border-left: 4px solid var(--green);
+      background: #f0fdf4;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    footer {
+      background: var(--ink);
+      color: var(--white);
+      padding: 42px 0;
+    }
+
+    .footer-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .footer-inner p {
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    .team {
+      text-align: right;
+      color: #cbd5e1;
+      max-width: 520px;
+    }
+
+    .team strong {
+      color: var(--white);
+    }
+
+    @media (max-width: 980px) {
+      .hero-inner,
+      .showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics,
+      .cards,
+      .flow,
+      .feature-list {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .flow-step::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .hero-inner {
+        padding-top: 36px;
+      }
+
+      .metrics,
+      .cards,
+      .flow,
+      .feature-list,
+      .status-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+
+      .team {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio" aria-label="EcoSort Pro">
+        <span class="brand-mark">E</span>
+        <span>EcoSort Pro</span>
+      </a>
+      <div class="nav-links">
+        <a href="#sistema">Sistema</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#app">App móvil</a>
+        <a href="#capturas">Capturas</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Clasificación IoT en tiempo real</span>
+        <h1>EcoSort Pro</h1>
+        <p class="hero-copy">
+          Sistema de separación automatizada de residuos que integra sensores,
+          dashboard de control, Firebase, aplicación móvil y comunicación UART
+          para operar un prototipo físico desde una interfaz moderna.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sistema">Ver funcionamiento</a>
+          <a class="btn btn-secondary" href="#capturas">Dónde poner imágenes</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Vista del producto EcoSort Pro">
+        <div class="device-top">
+          <span>Panel operativo</span>
+          <span class="live-dot">Firebase activo</span>
+        </div>
+        <div class="machine-frame">
+          <img class="hero-photo" src="img/prototipo-real.jpeg" alt="Prototipo físico de EcoSort Pro">
+          <div class="status-grid">
+            <div class="status-pill">
+              <strong>Metal</strong>
+              <span>Sensor inductivo</span>
+            </div>
+            <div class="status-pill">
+              <strong>Plástico</strong>
+              <span>Conteo y lote</span>
+            </div>
+            <div class="status-pill">
+              <strong>STOP</strong>
+              <span>Paro remoto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="sistema">
+      <div class="section-head">
+        <span class="section-kicker">Producto académico completo</span>
+        <h2>Un sistema que no solo se ve bien: también opera.</h2>
+        <p class="section-lede">
+          EcoSort conecta el mundo físico con una experiencia de usuario clara:
+          el operador configura el lote, inicia el proceso, monitorea estados y
+          puede activar paro de emergencia desde el dashboard o desde la app.
+        </p>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <strong>5</strong>
+          <span>Estados de monitoreo tipo Andon</span>
+        </div>
+        <div class="metric">
+          <strong>3</strong>
+          <span>Tipos de conteo: metal, plástico y desecho</span>
+        </div>
+        <div class="metric">
+          <strong>1</strong>
+          <span>Base en Firebase para historial y comandos</span>
+        </div>
+        <div class="metric">
+          <strong>UART</strong>
+          <span>Puente final hacia el sistema físico</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="arquitectura">
+      <div class="section-head">
+        <span class="section-kicker">Arquitectura</span>
+        <h2>Hardware, software y nube trabajando como una sola solución.</h2>
+        <p class="section-lede">
+          La arquitectura separa responsabilidades: sensores y actuadores en el
+          prototipo, dashboard en Python para control local, Firestore como capa
+          de sincronización y FlutterFlow como interfaz móvil.
+        </p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <img class="card-icon" src="img/esp.png" alt="Módulo ESP32">
+          <span class="card-badge">Control físico</span>
+          <h3>ESP32-C6 y actuadores</h3>
+          <p>
+            Recibe comandos por UART, coordina la banda transportadora y ejecuta
+            acciones de clasificación con respuesta rápida.
+          </p>
+        </article>
+
+        <article class="card">
+          <img class="card-icon" src="img/vlx0.png" alt="Sensor VL53L0X">
+          <span class="card-badge">Sensado</span>
+          <h3>Sensores del sistema</h3>
+          <p>
+            Integra detección de presencia, material y niveles para generar
+            información útil de cada lote procesado.
+          </p>
+        </article>
+
+        <article class="card">
+          <img class="card-icon" src="img/pi5.png" alt="Raspberry Pi 5">
+          <span class="card-badge">Interfaz local</span>
+          <h3>Dashboard Python</h3>
+          <p>
+            Centraliza el monitoreo, guarda configuraciones, registra resultados
+            y actúa como puente seguro entre Firebase y UART.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="app">
+      <div class="section-head">
+        <span class="section-kicker">Flujo de operación</span>
+        <h2>La app móvil controla el proceso sin tocar directamente el hardware.</h2>
+        <p class="section-lede">
+          El usuario inicia sesión, captura la configuración del lote y envía
+          comandos. Firestore los registra y el dashboard los transforma en
+          instrucciones UART para el prototipo.
+        </p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div class="step-number">1</div>
+          <h3>FlutterFlow</h3>
+          <p>El operador usa la app para guardar configuración, iniciar o detener el proceso.</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-number">2</div>
+          <h3>Firestore</h3>
+          <p>Se crea un comando pendiente en la colección comandos_sistema.</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-number">3</div>
+          <h3>Dashboard</h3>
+          <p>Python detecta el comando, guarda el lote y actualiza el estado.</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-number">4</div>
+          <h3>UART</h3>
+          <p>El dashboard envía START o STOP al puerto serial configurado.</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-number">5</div>
+          <h3>Historial</h3>
+          <p>Al terminar, se guardan conteos, configuración y eventos del lote.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-band">
+      <div class="section">
+        <div class="section-head">
+          <span class="section-kicker">Experiencia de usuario</span>
+          <h2>Interfaz pensada para operar, revisar y explicar el proyecto.</h2>
+          <p class="section-lede">
+            La propuesta visual combina claridad operativa con presentación
+            profesional: ideal para demostrar el sistema ante clase, jurado o
+            asesores técnicos.
+          </p>
+        </div>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <strong>Control claro del lote</strong>
+            <span>Campos para operador, tamaño, límite de metales y límite de plásticos.</span>
+          </div>
+          <div class="feature-item">
+            <strong>Acciones críticas visibles</strong>
+            <span>Guardar, iniciar y paro de emergencia con jerarquía visual.</span>
+          </div>
+          <div class="feature-item">
+            <strong>Datos persistentes</strong>
+            <span>Configuraciones, paros y lotes finalizados quedan en Firebase.</span>
+          </div>
+          <div class="feature-item">
+            <strong>Separación segura</strong>
+            <span>La app no se comunica directamente con UART; el dashboard valida y ejecuta.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capturas">
+      <div class="section-head">
+        <span class="section-kicker">Material visual recomendado</span>
+        <h2>Producto final.</h2>
+        <p class="section-lede">
+          Imágenes del producto en funcionamiento real: el prototipo físico, el dashboard Python, la app móvil y una captura de Firestore mostrando comandos o historial de lotes.
+        </p>
+      </div>
+
+      <div class="showcase">
+        <div class="screenshot">
+          <div class="screenshot-header">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="screenshot-body has-image">
+            <img class="shot-img" src="img/dashboard-ecosort.jpeg" alt="Dashboard Python de EcoSort Pro">
+          </div>
+        </div>
+
+        <div class="screenshot">
+          <div class="screenshot-header">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="screenshot-body has-image">
+            <img class="shot-img" src="img/app-ecosort.jpeg" alt="App móvil EcoSort en FlutterFlow">
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>EcoSort Pro</strong>
+        <p>Proyecto de interfaces, IoT y arquitectura de control.</p>
+      </div>
+      <div class="team">
+        <strong>Equipo</strong><br>
+        López Manzano Pablo | Ángeles Barreto Emmanuel | Cerezo Ponce Jesús
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
